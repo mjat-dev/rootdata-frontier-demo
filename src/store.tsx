@@ -105,6 +105,33 @@ export type ToastItem = {
   text: string;
 };
 
+export type EntrySource = 'rootdata_import' | 'community_new' | 'machine_crawled';
+
+export const ENTRY_SOURCE_LABELS: Record<EntrySource, string> = {
+  rootdata_import: 'RootData 导入',
+  community_new: '社区新建',
+  machine_crawled: '机器采集',
+};
+
+export type User = {
+  name: string;
+  did_bound: boolean;
+  reputation: number;
+  xny_staked: number;
+  role_label: string;
+  submissions_30d: number;
+  pass_rate: number;
+};
+
+// Task reputation thresholds (Codatta platform reuses reputation, no new tier system)
+export const TASK_THRESHOLDS = {
+  confirm_fact: 0,       // 所有登录用户
+  flag_fact: 5,          // 标注疑问
+  edit_field: 50,        // 提交字段修订
+  create_entry: 200,     // 新建词条
+  review_flagged: 500,   // 参与 Needs Review 复核
+} as const;
+
 const now = () => new Date().toISOString().slice(0, 16).replace('T', ' ');
 
 const mockEntries: Entry[] = [
