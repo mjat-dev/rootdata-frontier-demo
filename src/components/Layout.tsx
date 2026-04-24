@@ -11,7 +11,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: 32 }}>
           <div className="header-brand">
             <div className="header-brand-logo">R</div>
-            RootData · Frontier
+            RootData · Human Dashboard
           </div>
           <nav className="nav">
             <NavLink to="/" end className={({ isActive }) => 'nav-item' + (isActive ? ' active' : '')}>

@@ -41,7 +41,7 @@ export default function FrontierList() {
     <>
       <div className="page-header">
         <div>
-          <h1>Frontier 词条</h1>
+          <h1>Human Dashboard · 词条</h1>
           <div className="page-header-sub">
             经过验证的加密项目资料库 · 共 {entries.length} 条词条
           </div>
